@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soutenance PFE 2026 - Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #2d3436;
+            --light: #f5e6f0;
+            --border-radius: 30px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8f4f8 50%, #f0e8f8 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Blobs flottants */
+        .floating-blob {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(40px);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff6b9d;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 250px;
+            height: 250px;
+            background: #4ecdc4;
+            bottom: -125px;
+            right: -125px;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 200px;
+            height: 200px;
+            background: #ffe66d;
+            top: 50%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-30px, 30px); }
+        }
+
+        /* Barre de navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 107, 157, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== PAGE 1: ACCUEIL ===== */
+        .invitation-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 25%, #4ecdc4 75%, #44a08d 100%);
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8em;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2em;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .greeting {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .greeting p {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8f4f8 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255, 107, 157, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+            background: linear-gradient(135deg, #ffe8f0 0%, #e0f7f6 100%);
+        }
+
+        .icon {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .label {
+            font-size: 0.85em;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .room-section {
+            background: linear-gradient(135deg, #fff5e6 0%, #f0e8ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .room-label {
+            font-size: 0.9em;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .room-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .room-location {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* ===== PAGE 2: LOCALISATION ===== */
+        .map-container {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .map-header {
+            background: linear-gradient(135deg, var(--secondary), #44a08d);
+            padding: 30px;
+            color: white;
+        }
+
+        .map-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .map-content {
+            padding: 30px;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .location-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .location-item {
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8f4f8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .location-item h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .location-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== PAGE 3: INFORMATIONS ===== */
+        .info-section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            padding: 40px;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-content {
+            padding: 40px;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-item h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding: 12px;
+            margin: 8px 0;
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8f4f8 100%);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            color: #666;
+        }
+
+        .checklist li::before {
+            content: '✓ ';
+            color: var(--secondary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* ===== PAGE 4: CONTACT ===== */
+        .contact-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .contact-header {
+            background: linear-gradient(135deg, #ffe66d 0%, #ffb347 100%);
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .contact-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-method {
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8f4f8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.2);
+        }
+
+        .contact-method h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .contact-method p {
+            color: #666;
+            word-break: break-all;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Boutons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #c44569);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), #44a08d);
+            color: white;
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 107, 157, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 40px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        footer p {
+            color: #999;
+            margin: 10px 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section-header h2,
+            .contact-header h2 {
+                font-size: 1.8em;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .map-embed {
+                height: 350px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .nav-item {
+                font-size: 0.9em;
+                padding: 5px 10px;
+            }
+        }
+
+        /* Animation des cartes */
+        .info-card, .location-item, .contact-method {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0.1s; }
+        .info-card:nth-child(2) { animation-delay: 0.2s; }
+        .info-card:nth-child(3) { animation-delay: 0.3s; }
+        .info-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Blobs flottants -->
+    <div class="floating-blob blob-1"></div>
+    <div class="floating-blob blob-2"></div>
+    <div class="floating-blob blob-3"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="goToPage('home')">🎓 PFE 2026</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="goToPage('home')">Accueil</li>
+                <li class="nav-item" onclick="goToPage('location')">Localisation</li>
+                <li class="nav-item" onclick="goToPage('info')">Infos Pratiques</li>
+                <li class="nav-item" onclick="goToPage('contact')">Contact</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <div class="main-container">
+        
+        <!-- PAGE 1: ACCUEIL -->
+        <div id="home" class="page active">
+            <div class="invitation-card">
+                <div class="header">
+                    <h1>✨ Vous Êtes Invité ✨</h1>
+                    <p>À ma Soutenance de Projet de Fin d'Études</p>
+                </div>
+
+                <div class="content">
+                    <div class="greeting">
+                        <p>Vous êtes cordialement invité à assister à ma soutenance de <strong>PFE</strong>.<br>Je serais honoré de votre présence lors de ce moment important! 🎓</p>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="icon">📅</div>
+                            <span class="label">Date</span>
+                            <div class="value">15 Juin</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="icon">⏰</div>
+                            <span class="label">Heure</span>
+                            <div class="value">9h00</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="icon">⏰</div>
+                            <span class="label">Année</span>
+                            <div class="value">2026</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="icon">📍</div>
+                            <span class="label">Lieu</span>
+                            <div class="value">ISIMa</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="icon">🏛️</div>
+                            <span class="label">Salle</span>
+                            <div class="value">Info B2</div>
+                        </div>
+                    </div>
+
+                    <div class="room-section">
+                        <div class="room-label">🚪 Salle de Soutenance</div>
+                        <div class="room-name">Info B2</div>
+                        <div class="room-location">Bâtiment Informatique - ISIMa, Tunis</div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fff5f7 0%, #f0f5ff 100%); padding: 25px; border-radius: 15px; border-left: 4px solid var(--secondary); margin-bottom: 30px; text-align: center;">
+                        <p style="color: #666; font-size: 1.05em;"><strong>⭐ Important:</strong> Veuillez arriver <strong>30 minutes avant</strong> l'heure prévue pour la soutenance</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="goToPage('location')">📍 Voir la Localisation</button>
+                        <button class="btn btn-secondary" onclick="goToPage('contact')">💬 Me Contacter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: LOCALISATION -->
+        <div id="location" class="page">
+            <div class="map-container">
+                <div class="map-header">
+                    <h2>📍 Localisation - ISIMa</h2>
+                    <p>Institut Supérieur d'Informatique de Mahdia, Tunis</p>
+                </div>
+                
+                <div class="map-content">
+                    <!-- Google Maps Embed -->
+                    <div class="map-embed">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3236.7516!2d11.0306409!3d35.5239577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1302216985cb127d%3A0x24a342e23e50c326!2sInstitut%20Sup%C3%A9rieur%20d%27Informatique%20de%20Mahdia%20(ISIMa)!5e0!3m2!1sfr!2stn!4v1715768000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <h3 style="font-family: 'Poppins', sans-serif; color: var(--dark); margin-bottom: 20px; font-size: 1.5em;">Informations de Localisation</h3>
+
+                    <div class="location-info">
+                        <div class="location-item">
+                            <h3>📍 Adresse</h3>
+                            <p>Institut Supérieur d'Informatique et Multimédia de Mahdia<br>Campus Universitaire de Mahdia<br>5100 Mahdia, Tunisie</p>
+                        </div>
+
+                        <div class="location-item">
+                            <h3>🏢 Bâtiment</h3>
+                            <p><strong>Bâtiment Informatique</strong><br>Salle: <strong>Info B2</strong><br>Niveau: Première</p>
+                        </div>
+
+                        
+
+                        
+
+                        <div class="location-item">
+                            <h3>⏱️ Horaires</h3>
+                            <p><strong>Date:</strong> 15 Juin 2026<br><strong>Arrivée recommandée:</strong> 8h30<br><strong>Début:</strong> 9h00</p>
+                        </div>
+
+                        <div class="location-item">
+                            <h3>👤 Point de Rendez-vous</h3>
+                            <p>Accueil du Bâtiment Informatique<br>Demander la <strong>Salle Info B2</strong><br>ISIMa Mahdia</p>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fff5f7 0%, #f0f5ff 100%); padding: 25px; border-radius: 15px; margin-top: 30px; border-left: 4px solid var(--secondary);">
+                        <p style="color: #666;"><strong>💡 Conseil:</strong> Arrivez tôt pour familiariser avec les lieux et rencontrer les autres participants. Du café et des rafraîchissements seront disponibles.</p>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 30px;">
+                        <button class="btn btn-primary" onclick="window.open('https://www.google.com/maps/search/ISIMa+Mahdia+Tunis', '_blank')">📍 Ouvrir dans Google Maps</button>
+                        <button class="btn btn-outline" onclick="goToPage('home')">← Retour à l'accueil</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: INFOS PRATIQUES -->
+        <div id="info" class="page">
+            <div class="info-section">
+                <div class="section-header">
+                    <h2>ℹ️ Informations Pratiques</h2>
+                    <p>Tout ce que vous devez savoir pour la soutenance</p>
+                </div>
+
+                <div class="section-content">
+                    <div class="info-item">
+                        <h3>🎯 À Propos de l'Événement</h3>
+                        <p>
+                            Cet événement est une soutenance de projet de fin d'études où l'étudiant présentera son travail académique 
+                            devant un jury d'experts. C'est un moment important marquant la conclusion du parcours universitaire et 
+                            l'entrée vers le monde professionnel.
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>📋 Déroulement de la Soutenance</h3>
+                        <ul class="checklist">
+                            <li><strong>Accueil des Participants:</strong> 08h50</li>
+                            <li><strong>Présentation du Projet:</strong> 9h00 - 9h20</li>
+                            <li><strong>Démonstration:</strong> 9h20 - 9h30</li>
+                            <li><strong>Questions du Jury:</strong> 9h30 - 9h45</li>
+                            <li><strong>Annonce des Résultats:</strong> 10h00</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>👨‍⚖️ Composition du Jury</h3>
+                        <ul class="checklist">
+                            <li><strong>Président du Jury:</strong> Sirine Maize</li>
+                            <li><strong>Rapporteur:</strong> Raoudha khenissi</li>
+                            <li><strong>Encadrant Académique:</strong> Raja Fdhila</li>
+                            <li><strong>Encadrant Professionnel:</strong> Najette Boukholda</li>
+                            
+                        </ul>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>📚 Sujets de la Présentation</h3>
+                        <ul class="checklist">
+                            <li>Contexte et Objectifs du Projet</li>
+                            <li>Méthodologie et Approche</li>
+                            <li>Résultats et Réalisations</li>
+                            <li>Défis Rencontrés et Solutions</li>
+                            <li>Perspectives et Améliorations Futures</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>🎓 Critères d'Évaluation</h3>
+                        <p>
+                            Le jury évaluera la présentation selon les critères suivants:
+                        </p>
+                        <ul class="checklist">
+                            <li>Clarté et qualité de la présentation</li>
+                            <li>Compétences techniques et maîtrise du sujet</li>
+                            <li>Originalité et pertinence du projet</li>
+                            <li>Qualité des réponses aux questions</li>
+                            <li>Professionnalisme et communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>🎁 Équipements Disponibles</h3>
+                        <ul class="checklist">
+                            <li>Projecteur et écran de présentation</li>
+                            <li>Connexion Internet WiFi</li>
+                            <li>Chaises et places assises confortables</li>
+                            <li>Rafraîchissements (café, eau, jus)</li>
+                            <li>Accès au stationnement sur campus</li>
+                        </ul>
+                    </div>
+
+                    
+
+                    <div style="background: linear-gradient(135deg, #fff5f7 0%, #f0f5ff 100%); padding: 25px; border-radius: 15px; margin-top: 30px; border-left: 4px solid var(--secondary);">
+                        <p style="color: #666; line-height: 1.8;">
+                            <strong>� Important:</strong> Votre présence est précieuse pour soutenir l'étudiant lors de sa présentation. 
+                            Ce moment constitue une étape importante de son parcours académique. Merci de votre soutien!
+                        </p>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 30px;">
+                        <button class="btn btn-secondary" onclick="goToPage('contact')">💬 Des Questions? Contactez-moi</button>
+                        <button class="btn btn-outline" onclick="goToPage('home')">← Retour à l'accueil</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: CONTACT -->
+        <div id="contact" class="page">
+            <div class="contact-container">
+                <div class="contact-header">
+                    <h2>📞 Me Contacter</h2>
+                    <p>N'hésitez pas à me joindre pour toute question ou confirmation</p>
+                </div>
+
+                <div class="contact-content" style="grid-template-columns: 1fr;">
+                    <div>
+                        <h3 style="font-family: 'Poppins', sans-serif; color: var(--dark); margin-bottom: 20px; font-size: 1.3em;">Moyens de Contact</h3>
+                        
+                        <div class="contact-method">
+                            <h3>📧 Email</h3>
+                            <p><a href="mailto:dhiagarrach99@gmail.com" style="color: var(--primary); text-decoration: none;">dhiagarrach99@gmail.com</a></p>
+                        </div>
+
+                        <div class="contact-method">
+                            <h3>📱 Téléphone</h3>
+                            <p><a href="tel:+21698765432" style="color: var(--primary); text-decoration: none;">+216 20 650 338</a></p>
+                        </div>
+
+                        <div class="contact-method">
+                            <h3>💬 WhatsApp</h3>
+                            <p><a href="https://wa.me/21620650338" style="color: var(--primary); text-decoration: none;" target="_blank">Discuter sur WhatsApp</a></p>
+                        </div>
+
+                        <div class="contact-method">
+                            <h3>📍 Lieu de Rencontre</h3>
+                            <p>Bureau: Bâtiment Informatique, Bureau 15<br>ISIMa, Mahdia</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="action-buttons" style="margin-top: 30px;">
+                <button class="btn btn-outline" onclick="goToPage('home')">← Retour à l'accueil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Soutenance de Projet de Fin d'Études - 2026</strong></p>
+        <p>ISIMa | Institut Supérieur d'Informatique et Multimédia de Mahdia</p>
+        <p style="margin-top: 15px; color: #bbb; font-size: 0.95em;">Merci de votre soutien et de votre présence! ❤️</p>
+        
+        <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" title="LinkedIn">in</a>
+            <a href="https://github.com" target="_blank" title="GitHub">⚙️</a>
+            <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+            <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        function goToPage(pageId) {
+            // Masquer toutes les pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Afficher la page sélectionnée
+            document.getElementById(pageId).classList.add('active');
+
+            // Mettre à jour le menu actif
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Scroll vers le haut
+            window.scrollTo(0, 0);
+        }
+
+        // Gestion du formulaire
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Simuler l'envoi
+            alert(`Merci ${name}! Votre message a été reçu.\nNous vous répondrons à ${email} très bientôt.`);
+
+            // Réinitialiser le formulaire
+            event.target.reset();
+        }
+
+        // Fermer le menu mobile lors du clic sur un lien
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const pageId = this.textContent.toLowerCase().replace(/\s+/g, '');
+                const pages = {
+                    'accueil': 'home',
+                    'localisation': 'location',
+                    'infospratiques': 'info',
+                    'contact': 'contact'
+                };
+                
+                // Mettre à jour les classes active
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Animation au chargement
+        window.addEventListener('load', () => {
+            console.log('🎓 Application de soutenance chargée!');
+        });
+    </script>
+</body>
+</html>
